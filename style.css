@@ -1,39 +1,300 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-  font-family: Arial;  /* fonte usada no texto */
-  display: flex;       /* ativa o flex box q é um método de organização dos elementos em CSS que facilita muito alinhar coisas na tela */
-  justify-content: center;        /* centraliza na horizontal */
-  align-items: center;            /* centraliza na vertical */
-  margin-top: 10%;         /* margem do topo eu uso com porcentagem por responsividade  mas tem como ser de outras formas px, em, vh ... */
-  background: #f0f0f0;            /* cor de fundo da página */
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-h1 {
-  color: #333;        /* muda a cor do texto */
-  font-size: 2.5rem;   /* aumenta o tamanho da fonte  pode ser em rem a unidade tbm ex 2.5rem */
-  margin-bottom: 20px; /* espaço abaixo do título , margem de baixo*/
-  border: 2px solid red; /* borda de 2px, linha contínua, cor vermelha, só para mostrar q dá para fazer isso e tem como coloar só no topo border-top e assim vai*/
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-.container {  /* Tudo se faz dentro de conteiners basicamente*/
-  text-align: center;   /* Aqui é o alinhamento para deixar ele central */
-  max-width: 1200px; /* largura máxima da tela */
-  width: 90%;        /* ocupa 90% da largura da tela, mas nunca ultrapassa 1200px */
-  margin: 0 auto;    /* centraliza horizontalmente */
-  padding: 20px;     /* espaço interno */
+/* Header */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
 }
 
-button {
-  margin: 10px; /* margem entre um botão e outro*/
-  padding: 15px 25px;  /* espaço interno (altura/largura do botão) */
-  font-size: 16px;   /* tamanho da fonte */
-  border: none;  /* não tem borda, é só apagar essa linha se quiser */
-  border-radius: 8px;   /* deixa as bordas arredondadas */
-  cursor: pointer;  /* muda o mouse para "mãozinha", só coloca se quiser, pq já tem o hoover q qnd passa o mouse ele muda a cor e/ou pula*/
-  background: #0077ff; /* cor de fundo */
-  color: white; /* Ecor da letra */ 
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-button:hover {
-  background: #005fcc; /* cor que fica passando o mouse em cima*/
-  transform: translateY(-5px);   /* move 5px pra cima (efeito de pulo) */
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #334155;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #2563eb;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #2563eb;
+}
+
+.login-btn {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+}
+
+.login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.login-btn:hover::before {
+    left: 100%;
+}
+
+.login-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+/* Main Content */
+.main {
+    margin-top: 80px;
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    min-height: 70vh;
+}
+
+/* Texto */
+.text-section {
+    z-index: 2;
+    position: relative;
+}
+
+.main-title {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #1e293b;
+    margin-bottom: 10px;
+    position: relative;
+    line-height: 1.1;
+}
+
+.highlight {
+    color: #2563eb;
+    position: relative;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: #60a5fa;
+    z-index: -1;
+    border-radius: 4px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #475569;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(16, 185, 129, 0.4);
+}
+
+/* Visual Section */
+.visual-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mascot-container {
+    position: relative;
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.mascot {
+    width: 400px;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3)) contrast(1.2) brightness(1.1);
+    animation: float 3s ease-in-out infinite;
+    z-index: 10;
+    position: relative;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+
+
+/* Background */
+.background-books {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('imagens/backgroundnew.png') center/cover;
+    opacity: 0.2;
+    z-index: 1;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .nav {
+        gap: 15px;
+    }
+    
+    .nav-link {
+        font-size: 0.9rem;
+    }
+    
+    .action-buttons {
+        justify-content: center;
+    }
+    
+    .mascot {
+        width: 250px;
+    }
+    
+    .memoria-logo {
+        font-size: 2rem;
+    }
 }

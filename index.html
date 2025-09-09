@@ -1,18 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Página Inicial</title> <!-- nome da aba q fica no navegador-->
-  <link rel="stylesheet" href="style.css"> <!-- referência para o arquivo do css-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemorIA - Plataforma Educacional</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">  
-    <h1>Bem-vindo!</h1>  <!-- o título da página, isso é uma convenção smp q é título o primeiro é h1 o segundo h2 e assim vai -->
-    <button id="botao-sou-aluno">Sou Aluno</button>  <!-- cria botão -->
-    <button id="botao-sou-professor">Sou Professor</button>
-  </div>
+    <!-- Header com navegação -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="imagens/ufcg logo.png" alt="UFCG Logo" class="logo-img">
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">About Us</a>
+                <a href="#" class="nav-link active">Service</a>
+                <a href="#" class="nav-link">Contact</a>
+                <button class="login-btn" id="botao-login">LOGIN</button>
+            </nav>
+        </div>
+    </header>
 
-  <script src="script.js"></script>   <!-- aqui é a "referência" para o js -->
+    <!-- Seção principal -->
+    <main class="main">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Lado esquerdo - Texto -->
+                <div class="text-section">
+                    <h1 class="main-title">
+                        MEMOR<span class="highlight">IÁ</span>
+                    </h1>
+                    <h2 class="subtitle">
+                        Conectando Conhecimento com Inteligência Artificial
+                    </h2>
+                    <p class="description">
+                        Nossa plataforma gamificada de IA transforma o estudo em uma jornada interativa. Prepare-se para aprender de uma forma que você nunca imaginou.
+                    </p>
+                    <div class="action-buttons">
+                        <button id="botao-sou-aluno" class="btn btn-primary">Sou Aluno</button>
+                        <button id="botao-sou-professor" class="btn btn-secondary">Sou Professor</button>
+                    </div>
+                </div>
+                
+                <!-- Lado direito - Mascote e elementos -->
+                <div class="visual-section">
+                    <div class="mascot-container">
+                        <img src="imagens/minha_logo.png" alt="Mascote MemorIA" class="mascot">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Imagem de fundo -->
+        <div class="background-books"></div>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
